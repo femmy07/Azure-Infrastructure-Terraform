@@ -1,0 +1,17 @@
+digraph lab {
+ graph [bgcolor="#f2f6fa" pad=.35 nodesep=.45 ranksep=.48 fontname="Helvetica" label="AZURE INFRASTRUCTURE    /    UK SOUTH LAB" labelloc=t fontsize=18 fontcolor="#10304a"]
+ node [shape=box style="rounded,filled" fontname="Helvetica" margin=".22,.16" color="#b4cddd" fillcolor=white fontcolor="#143853"]
+ edge [fontname="Helvetica" fontsize=11 color="#51768a" fontcolor="#154656"]
+ rg [label="Resource group   •   zelab-lab-rg" fillcolor="#143853" fontcolor=white]
+ subgraph cluster_net {
+ label="Virtual network    10.42.0.0/16"; fontsize=14; color="#89afc9"; style=rounded; margin=22
+ m [label="Management    10.42.0.0/24\nNSG denies inbound"]
+ w [label="Workload    10.42.1.0/24\nNSG denies other inbound"]
+ v [label="Optional Ubuntu VM\nPrivate NIC only" fillcolor="#dcf5ee"]
+ m -> w [label="  SSH  /  TCP 22 allowed" color="#14846c" penwidth=2]
+ w -> v [style=dashed label="  optional attachment"]
+ }
+ s [label="Optional StorageV2  /  LRS\nPublic network disabled\nNo private endpoint" fillcolor="#dcf5ee"]
+ rg -> m [arrowhead=none label="  contains"]
+ rg -> s [style=dashed arrowhead=none label="  optional resource"]
+}

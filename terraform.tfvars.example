@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars locally and replace the placeholder.
+subscription_id = "REPLACE-WITH-YOUR-SANDBOX-SUBSCRIPTION-GUID"
+location        = "uksouth"
+prefix          = "zelab"
+network_cidr    = "10.42.0.0/16"
+storage_enabled = false
+vm_enabled      = false
+# ssh_public_key = "ssh-rsa ... public part only ..."
